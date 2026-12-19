@@ -41,16 +41,39 @@
         </section>
         <section id="projects">
             <h2>Projects</h2>
-            <article>
-                <h3>프로젝트 1</h3>
-                <p>프로젝트 1에 대한 설명입니다.</p>
-            </article>
-            <article>
-                <h3>프로젝트 2</h3>
-                <p>프로젝트 2에 대한 설명입니다.</p>
-            </article>
+                <article>
+                    <h3>프로젝트 1</h3>
+                    <p>프로젝트 1에 대한 설명입니다.</p>
+                </article>
+            
+                <article>
+                    <h3>프로젝트 2</h3>
+                    <p>프로젝트 2에 대한 설명입니다.</p>
+                </article>
         </section>
         <section id="contact">
+            <h2>메시지</h2>
+            <form novalidate>
+                <div>
+                    <label for="name">이름</label>
+                    <input id="name" type="text">
+                    <span class="error" id="name-error"></span>
+                </div>
+                <div>
+                    <label for="email">이메일</label>
+                    <input id="email" type="email"> 
+                    <span class="error" id="email-error"></span>
+                </div>
+                <div>
+                    <label for="message">메시지</label>
+                    <textarea id="message"></textarea>
+                    <span class="error" id="message-error"></span>
+                </div>
+                <button type="submit">보내기</button>
+                <span class="success" id="submit-success"></span>
+            </form>
+            
+        </section>
 
    </main>
     
