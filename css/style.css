@@ -1,0 +1,14 @@
+:root {
+    --bg-color: #fafafa;
+    --font-color: black;
+    --accent-color: red;
+    --body-font: Arial, sans-serif;
+    --spacing: 1rem;
+}
+
+
+body {
+    background-color: var(--bg-color);
+    color: var(--font-color);
+    font-family: var(--body-font);
+}
