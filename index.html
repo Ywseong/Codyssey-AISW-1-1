@@ -9,7 +9,7 @@
 <body>
     <header>
         <a href="#hero">Code.in</a>
-        <nav>
+        <nav id="nav-menu">
             <ul>
                 <li><a href="#hero">Hero</a></li>
                 <li><a href="#about">About</a></li>
@@ -18,8 +18,10 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
-        <button type="button">다크모드</button>
-        <button type="button" aria-label="메뉴">☰</button>
+        <div class="header-buttons">
+            <button id="darkmode" type="button">다크모드</button>
+            <button id="menu-button" type="button" aria-label="메뉴">☰</button>
+        </div>
     </header>
     <main>
         <section id="hero">
@@ -49,7 +51,6 @@
                     <h3>프로젝트 1</h3>
                     <p>프로젝트 1에 대한 설명입니다.</p>
                 </article>
-            
                 <article>
                     <h3>프로젝트 2</h3>
                     <p>프로젝트 2에 대한 설명입니다.</p>
