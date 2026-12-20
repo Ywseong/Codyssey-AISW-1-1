@@ -6,6 +6,11 @@
     --spacing: 1rem;
 }
 
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --font-color: #e8e8e8;
+    --accent-color: #ff6b6b;
+}
 
 body {
     background-color: var(--bg-color);
@@ -18,7 +23,7 @@ header {
     align-items: center;
     justify-content: space-between;
 }
-header nav ul {
+#nav-menu ul {
     display:flex;
     gap: var(--spacing);
     list-style: none;
@@ -28,4 +33,21 @@ header nav ul {
 header .header-buttons {
     display: flex;
     gap: var(--spacing);
+}
+#nav-menu {
+    display: none;
+}
+
+@media(min-width: 768px) {
+    #menu-button {
+        display: none;
+    }
+    #nav-menu {
+        display:block;
+    }
+}
+
+#projects div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
 }
