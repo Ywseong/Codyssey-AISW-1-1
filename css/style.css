@@ -26,7 +26,6 @@ header {
     gap: var(--spacing);
     align-items: center;
     justify-content: space-between;
-
     padding: var(--spacing);
 }
 #nav-menu ul {
@@ -53,10 +52,42 @@ header {
     }
 }
 
-#projects div {
+@media(min-width: 1024px) {
+    header, main, footer {
+        max-width: 1024px;
+        margin: 0 auto;
+    }
+}
+
+a {
+    color: var(--font-color);
+    text-decoration: none;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: var(--spacing);
+    margin-top: var(--spacing);
+}
+.btn {
+
+    padding: 0.5rem 1rem;
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+    border-color: var(--accent-color);
+}
+
+.projects-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: var(--spacing)
+    gap: var(--spacing);
 }
 #projects article {
     padding: var(--spacing);
@@ -64,9 +95,10 @@ header {
     border: 1px solid var(--card-border);
     border-radius: 8px;
     box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
-    transition: box-shadow 0.2s ease;
+    transition: all 0.2s ease;
 }
 
 #projects article:hover {
     box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+    border-color: var(--accent-color);
 }
