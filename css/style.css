@@ -26,6 +26,8 @@ header {
     gap: var(--spacing);
     align-items: center;
     justify-content: space-between;
+
+    padding: var(--spacing);
 }
 #nav-menu ul {
     display:flex;
@@ -62,4 +64,9 @@ header {
     border: 1px solid var(--card-border);
     border-radius: 8px;
     box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.2s ease;
+}
+
+#projects article:hover {
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
 }
