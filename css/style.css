@@ -102,3 +102,28 @@ a {
     box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
     border-color: var(--accent-color);
 }
+
+form {
+    max-width: 500px;
+
+}
+form div {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--spacing);
+}
+
+footer {
+    display:flex;
+    gap: var(--spacing);
+    justify-content: center;
+    align-items: center;
+}
+
+footer ul {
+    display:flex;
+    gap: var(--spacing);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
