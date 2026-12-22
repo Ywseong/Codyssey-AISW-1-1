@@ -8,6 +8,13 @@
     --spacing: 1rem;
 }
 
+[data-theme="light"] {
+    --bg-color: #fafafa;
+    --font-color: black;
+    --accent-color: #4f46e5;
+    --card-bg-color: #ffffff;
+    --card-border: #e5e7eb;
+}
 [data-theme="dark"] {
     --bg-color: #1a1a1a;
     --font-color: #e8e8e8;
