@@ -4,15 +4,17 @@ const topBtn = document.querySelector('#top-button');
 const navMenu = document.querySelector('#nav-menu');
 const header = document.querySelector('header');
 const savedTheme = localStorage.getItem('theme'); 
-const observer = new IntersectionObserver((entries) => {   
-    entries.forEach((entry) => {                           
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        console.log('알림:', entry.target.id, entry.isIntersecting);   // ①
         if (entry.isIntersecting) {
             entry.target.classList.add('visible');
         }
-    });                                                    
-}, { threshold: 0.2 });    
+    });
+}, { threshold: 0.2 });
 
 document.querySelectorAll('.fade').forEach((section) => {
+    console.log('맡김:', section.id);                                   // ②
     observer.observe(section);
 });
 
