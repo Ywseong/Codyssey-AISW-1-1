@@ -3,8 +3,19 @@ const darkBtn = document.querySelector('#dark-button');
 const topBtn = document.querySelector('#top-button');
 const navMenu = document.querySelector('#nav-menu');
 const header = document.querySelector('header');
-
 const savedTheme = localStorage.getItem('theme'); 
+const observer = new IntersectionObserver((entries) => {   
+    entries.forEach((entry) => {                           
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });                                                    
+}, { threshold: 0.2 });    
+
+document.querySelectorAll('.fade').forEach((section) => {
+    observer.observe(section);
+});
+
 
 if (savedTheme !== null) {
     document.documentElement.setAttribute('data-theme', savedTheme);
@@ -45,3 +56,4 @@ window.addEventListener('scroll', () => {
 topBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0});
 });
+
