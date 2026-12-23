@@ -2,7 +2,7 @@ const menuBtn = document.querySelector('#menu-button');
 const darkBtn = document.querySelector('#dark-button');
 const topBtn = document.querySelector('#top-button');
 const navMenu = document.querySelector('#nav-menu');
-
+const header = document.querySelector('header');
 
 const savedTheme = localStorage.getItem('theme'); 
 
@@ -27,12 +27,19 @@ darkBtn.addEventListener('click', () => {
 });
 
 window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+        header.classList.add('scrolled');
+    }
+    else {
+        header.classList.remove('scrolled');
+    }
     if (window.scrollY > 140) {
         topBtn.classList.add('show');
     }
     else {
         topBtn.classList.remove('show');
     }
+    
 });
 
 topBtn.addEventListener('click', () => {

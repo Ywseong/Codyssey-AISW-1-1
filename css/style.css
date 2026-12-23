@@ -38,9 +38,17 @@ header {
     align-items: center;
     justify-content: space-between;
     padding: var(--spacing);
-    position: relative;
+    position: sticky;
+    top: 0;
    
 }
+
+header.scrolled {
+    background-color: var(--bg-color);
+    box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
 #nav-menu ul {
     display: flex;
     flex-direction: column;
