@@ -1,5 +1,6 @@
 const menuBtn = document.querySelector('#menu-button');
 const darkBtn = document.querySelector('#dark-button');
+const topBtn = document.querySelector('#top-button');
 const navMenu = document.querySelector('#nav-menu');
 
 
@@ -23,4 +24,17 @@ darkBtn.addEventListener('click', () => {
         document.documentElement.setAttribute('data-theme', 'dark');
         localStorage.setItem('theme','dark'); 
     }
+});
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 140) {
+        topBtn.classList.add('show');
+    }
+    else {
+        topBtn.classList.remove('show');
+    }
+});
+
+topBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0});
 });

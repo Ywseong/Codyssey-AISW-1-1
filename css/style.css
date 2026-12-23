@@ -175,3 +175,14 @@ footer ul {
     padding: 0;
     margin: 0;
 }
+
+#top-button {
+    display: none;
+    position:fixed;
+    right: 2rem;
+    bottom: 2rem;
+}
+
+#top-button.show {
+    display:block;
+}
