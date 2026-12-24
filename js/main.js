@@ -1,9 +1,20 @@
 const menuBtn = document.querySelector('#menu-button');
 const darkBtn = document.querySelector('#dark-button');
 const topBtn = document.querySelector('#top-button');
+
 const navMenu = document.querySelector('#nav-menu');
 const header = document.querySelector('header');
+
+const form = document.querySelector('form');
+const nameInput = document.querySelector('#name');
+const nameError = document.querySelector('#name-error');
+const emailInput = document.querySelector('#email');
+const emailError = document.querySelector('#email-error');
+const messageInput = document.querySelector('#message');
+const messageError = document.querySelector('#message-error');
+
 const savedTheme = localStorage.getItem('theme'); 
+
 const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         console.log('알림:', entry.target.id, entry.isIntersecting);   // ①
@@ -59,3 +70,26 @@ topBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0});
 });
 
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (nameInput.value === '') {
+        nameError.textContent = '이름을 입력해주세요.';
+    } else {
+        nameError.textContent = '';
+        console.log('이름:', nameInput.value);
+    }
+    if (emailInput.value === '') {
+        emailError.textContent = '이메일을 입력하세요.';
+    } else if (!emailInput.value.includes('@')) {
+        emailError.textContent = '특수문자 @를 포함시키세요';
+    } else {
+        emailError.textContent = '';
+        console.log('이메일:', emailInput.value);
+    }
+    if (messageInput.value === '') {
+        messageError.textContent = '메시지를 입력해주세요.';
+    } else {
+        messageError.textContent = '';
+        console.log('메시지:', messageInput.value);
+    }
+});
