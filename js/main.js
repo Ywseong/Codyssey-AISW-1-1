@@ -131,9 +131,11 @@ const loadProjects = async () => {
         }
 
         repos.forEach((repo) => {
+            const {name, description, html_url} = repo;
             projectsContainer.innerHTML += `<article>
-                                                <h3>${repo.name}</h3>
-                                                <p>${repo.description||'없음'}</p>
+                                                <h3>${name}</h3>
+                                                <p>${description||'없음'}</p>
+                                                <a href="${html_url}">GitHub에서 보기</a>
                                             </article>`;
         });
     } catch (error) {
