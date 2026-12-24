@@ -12,6 +12,7 @@ const emailInput = document.querySelector('#email');
 const emailError = document.querySelector('#email-error');
 const messageInput = document.querySelector('#message');
 const messageError = document.querySelector('#message-error');
+const submitSuccess = document.querySelector('#submit-success');
 
 const savedTheme = localStorage.getItem('theme'); 
 
@@ -72,24 +73,31 @@ topBtn.addEventListener('click', () => {
 
 form.addEventListener('submit', (e) => {
     e.preventDefault();
+    let submitPass = true;
     if (nameInput.value === '') {
         nameError.textContent = '이름을 입력해주세요.';
+        submitPass = false;
     } else {
         nameError.textContent = '';
-        console.log('이름:', nameInput.value);
     }
     if (emailInput.value === '') {
         emailError.textContent = '이메일을 입력하세요.';
+        submitPass = false;
     } else if (!emailInput.value.includes('@')) {
         emailError.textContent = '특수문자 @를 포함시키세요';
+        submitPass = false;
     } else {
         emailError.textContent = '';
-        console.log('이메일:', emailInput.value);
     }
     if (messageInput.value === '') {
         messageError.textContent = '메시지를 입력해주세요.';
+        submitPass = false;
     } else {
         messageError.textContent = '';
-        console.log('메시지:', messageInput.value);
+    }
+    if (submitPass) {
+        submitSuccess.textContent = '메시지가 전송되었습니다.'
+    } else {
+        submitSuccess.textContent = ''
     }
 });
