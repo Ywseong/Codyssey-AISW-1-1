@@ -58,7 +58,7 @@ window.addEventListener('scroll', () => {
     else {
         header.classList.remove('scrolled');
     }
-    if (window.scrollY > 140) {
+    if (window.scrollY > 300) {
         topBtn.classList.add('show');
     }
     else {
@@ -105,3 +105,50 @@ emailInput.addEventListener('input', ()=> {
 messageInput.addEventListener('input', ()=> {
     messageError.textContent = '';
 });
+
+const projectsContainer = document.querySelector('.projects-container');
+
+const loadProjects = async () => {
+    try {
+        projectsContainer.innerHTML = `<article>
+                                                <h3>불러오는 중...</h3>
+                                        </article>`;
+
+        const response = await fetch('https://api.github.com/users/Ywseong/repos');
+        if(!response.ok) {
+            throw new Error('요청 실패');
+        } 
+
+        projectsContainer.innerHTML = ``;
+        
+        const repos = await response.json();
+        
+        if (repos.length === 0) {
+            projectsContainer.innerHTML = `<article>
+                                                <h3>표시할 프로젝트가 없습니다</h3>
+                                        </article>`;
+            return;
+        }
+
+        repos.forEach((repo) => {
+            const {name, description, html_url} = repo;
+            projectsContainer.innerHTML += `<article>
+                                                <h3>${name}</h3>
+                                                <p>${description||'없음'}</p>
+                                                <a href="${html_url}">GitHub에서 보기</a>
+                                            </article>`;
+        });
+    } catch (error) {
+         projectsContainer.innerHTML = `<article>
+                                                <h3>프로젝트를 불러올 수 없습니다.</h3>
+                                                <button type="button" id="retry-button">다시 시도</button>
+                                        </article>`;
+        const retryBtn = document.querySelector("#retry-button");
+        retryBtn.addEventListener('click', () => {
+            loadProjects();
+        });
+    }
+};
+loadProjects();
+
+
