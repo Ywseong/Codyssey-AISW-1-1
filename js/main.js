@@ -77,27 +77,31 @@ form.addEventListener('submit', (e) => {
     if (nameInput.value === '') {
         nameError.textContent = '이름을 입력해주세요.';
         submitPass = false;
-    } else {
-        nameError.textContent = '';
-    }
+    } 
     if (emailInput.value === '') {
         emailError.textContent = '이메일을 입력하세요.';
         submitPass = false;
     } else if (!emailInput.value.includes('@')) {
         emailError.textContent = '특수문자 @를 포함시키세요';
         submitPass = false;
-    } else {
-        emailError.textContent = '';
     }
     if (messageInput.value === '') {
         messageError.textContent = '메시지를 입력해주세요.';
         submitPass = false;
-    } else {
-        messageError.textContent = '';
     }
     if (submitPass) {
-        submitSuccess.textContent = '메시지가 전송되었습니다.'
+        submitSuccess.textContent = '메시지가 전송되었습니다.';
     } else {
-        submitSuccess.textContent = ''
+        submitSuccess.textContent = '';
     }
+});
+
+nameInput.addEventListener('input', ()=> {
+    nameError.textContent = '';
+});
+emailInput.addEventListener('input', ()=> {
+    emailError.textContent = '';
+});
+messageInput.addEventListener('input', ()=> {
+    messageError.textContent = '';
 });
