@@ -24,32 +24,45 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, { threshold: 0.2 });
 
+
+const state = {
+    repos: [],
+    language: 'all',
+    theme: 'light'
+};
+
+const applyTheme = () => {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.documentElement.classList.toggle('dark', state.theme === 'dark');
+};
+
 document.querySelectorAll('.fade').forEach((section) => {
     observer.observe(section);
 });
 
 
 if (savedTheme !== null) {
-    document.documentElement.setAttribute('data-theme', savedTheme);
+    state.theme = savedTheme;
 } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    document.documentElement.setAttribute('data-theme', 'dark');
+    state.theme = 'dark';
 }
+applyTheme();
 
 menuBtn.addEventListener('click', () => {
     navMenu.classList.toggle('active');
 });
 
 darkBtn.addEventListener('click', () => {
-    const mode = document.documentElement.getAttribute('data-theme');
-    if (mode === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'light');
-        localStorage.setItem('theme', 'light'); 
+    if (state.theme === 'dark') {
+        state.theme = 'light';
     }
     else {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme','dark'); 
+        state.theme = 'dark';
     }
+    applyTheme();
+    localStorage.setItem('theme', state.theme);
 });
+
 
 window.addEventListener('scroll', () => {
     if (window.scrollY > 60) {
@@ -108,10 +121,6 @@ messageInput.addEventListener('input', ()=> {
 
 const projectsContainer = document.querySelector('.projects-container');
 
-const state = {
-    repos: [],
-    language: 'all'
-};
 
 const renderProjects = (list) => {
     const cards = list.map((repo) => {
