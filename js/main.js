@@ -77,7 +77,6 @@ window.addEventListener('scroll', () => {
     else {
         topBtn.classList.remove('show');
     }
-    projec
 });
 
 topBtn.addEventListener('click', () => {
