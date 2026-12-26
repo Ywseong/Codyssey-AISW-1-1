@@ -33,6 +33,8 @@ document.querySelectorAll('.fade').forEach((section) => {
 
 if (savedTheme !== null) {
     document.documentElement.setAttribute('data-theme', savedTheme);
+} else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
 }
 
 menuBtn.addEventListener('click', () => {
@@ -114,7 +116,7 @@ const loadProjects = async () => {
                                                 <h3>불러오는 중...</h3>
                                         </article>`;
 
-        const response = await fetch('https://api.github.com/users/Ywseong/repos');
+        const response = await fetch('https://api.github.com/users/Ywseong-1/repos');
         if(!response.ok) {
             throw new Error('요청 실패');
         } 
