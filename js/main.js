@@ -64,7 +64,7 @@ window.addEventListener('scroll', () => {
     else {
         topBtn.classList.remove('show');
     }
-    
+    projec
 });
 
 topBtn.addEventListener('click', () => {
@@ -108,7 +108,10 @@ messageInput.addEventListener('input', ()=> {
 
 const projectsContainer = document.querySelector('.projects-container');
 
-let allRepos = [];
+const state = {
+    repos: [],
+    language: 'all'
+};
 
 const renderProjects = (list) => {
     const cards = list.map((repo) => {
@@ -136,7 +139,7 @@ const loadProjects = async () => {
         projectsContainer.innerHTML = ``;
         
         const repos = await response.json();
-        allRepos = repos;
+        state.repos = repos;
         
         if (repos.length === 0) {
             projectsContainer.innerHTML = `<article>
@@ -160,11 +163,11 @@ const loadProjects = async () => {
 
 document.querySelectorAll('.filter-buttons button').forEach((button) => {
     button.addEventListener('click', () => {
-        const language = button.dataset.language;
-        if (language === 'all') {
-            renderProjects(allRepos);
+        state.language = button.dataset.language;
+        if (state.language === 'all') {
+            renderProjects(state.repos);
         } else {
-            renderProjects(allRepos.filter(repo => repo.language === language));
+            renderProjects(state.repos.filter(repo => repo.language === state.language));
         }   
     });
 });
