@@ -131,15 +131,8 @@ const loadProjects = async () => {
                                         </article>`;
             return;
         }
-
-        repos.forEach((repo) => {
-            const {name, description, html_url} = repo;
-            projectsContainer.innerHTML += `<article>
-                                                <h3>${name}</h3>
-                                                <p>${description||'없음'}</p>
-                                                <a href="${html_url}">GitHub에서 보기</a>
-                                            </article>`;
-        });
+        renderProjects(repos);
+        
     } catch (error) {
          projectsContainer.innerHTML = `<article>
                                                 <h3>프로젝트를 불러올 수 없습니다.</h3>
@@ -153,4 +146,14 @@ const loadProjects = async () => {
 };
 loadProjects();
 
-
+const renderProjects = (list) => {
+    projectsContainer.innerHTML = '';
+    list.forEach((repo) => {
+        const {name, description, html_url} = repo;
+        projectsContainer.innerHTML += `<article>
+                                            <h3>${name}</h3>
+                                            <p>${description||'없음'}</p>
+                                            <a href="${html_url}">GitHub에서 보기</a>
+                                        </article>`;
+    });
+};
