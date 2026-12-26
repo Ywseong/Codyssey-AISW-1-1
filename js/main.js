@@ -111,15 +111,15 @@ const projectsContainer = document.querySelector('.projects-container');
 let allRepos = [];
 
 const renderProjects = (list) => {
-    projectsContainer.innerHTML = '';
-    list.forEach((repo) => {
+    const cards = list.map((repo) => {
         const {name, description, html_url} = repo;
-        projectsContainer.innerHTML += `<article>
-                                            <h3>${name}</h3>
-                                            <p>${description||'없음'}</p>
-                                            <a href="${html_url}">GitHub에서 보기</a>
-                                        </article>`;
+        return  `<article>
+                    <h3>${name}</h3>
+                    <p>${description||'없음'}</p>
+                    <a href="${html_url}">GitHub에서 보기</a>
+                 </article>`;
     });
+    projectsContainer.innerHTML = cards.join('');
 };
 
 const loadProjects = async () => {
