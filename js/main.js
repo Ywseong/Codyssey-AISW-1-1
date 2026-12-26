@@ -18,7 +18,6 @@ const savedTheme = localStorage.getItem('theme');
 
 const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-        console.log('알림:', entry.target.id, entry.isIntersecting);   // ①
         if (entry.isIntersecting) {
             entry.target.classList.add('visible');
         }
@@ -26,7 +25,6 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.2 });
 
 document.querySelectorAll('.fade').forEach((section) => {
-    console.log('맡김:', section.id);                                   // ②
     observer.observe(section);
 });
 
@@ -110,41 +108,7 @@ messageInput.addEventListener('input', ()=> {
 
 const projectsContainer = document.querySelector('.projects-container');
 
-const loadProjects = async () => {
-    try {
-        projectsContainer.innerHTML = `<article>
-                                                <h3>불러오는 중...</h3>
-                                        </article>`;
-
-        const response = await fetch('https://api.github.com/users/Ywseong-1/repos');
-        if(!response.ok) {
-            throw new Error('요청 실패');
-        } 
-
-        projectsContainer.innerHTML = ``;
-        
-        const repos = await response.json();
-        
-        if (repos.length === 0) {
-            projectsContainer.innerHTML = `<article>
-                                                <h3>표시할 프로젝트가 없습니다</h3>
-                                        </article>`;
-            return;
-        }
-        renderProjects(repos);
-        
-    } catch (error) {
-         projectsContainer.innerHTML = `<article>
-                                                <h3>프로젝트를 불러올 수 없습니다.</h3>
-                                                <button type="button" id="retry-button">다시 시도</button>
-                                        </article>`;
-        const retryBtn = document.querySelector("#retry-button");
-        retryBtn.addEventListener('click', () => {
-            loadProjects();
-        });
-    }
-};
-loadProjects();
+let allRepos = [];
 
 const renderProjects = (list) => {
     projectsContainer.innerHTML = '';
@@ -157,3 +121,52 @@ const renderProjects = (list) => {
                                         </article>`;
     });
 };
+
+const loadProjects = async () => {
+    try {
+        projectsContainer.innerHTML = `<article>
+                                                <h3>불러오는 중...</h3>
+                                        </article>`;
+
+        const response = await fetch('https://api.github.com/users/Ywseong/repos');
+        if(!response.ok) {
+            throw new Error('요청 실패');
+        } 
+
+        projectsContainer.innerHTML = ``;
+        
+        const repos = await response.json();
+        allRepos = repos;
+        
+        if (repos.length === 0) {
+            projectsContainer.innerHTML = `<article>
+                                                <h3>표시할 프로젝트가 없습니다</h3>
+                                        </article>`;
+            return;
+        }
+        renderProjects(repos);
+
+    } catch (error) {
+         projectsContainer.innerHTML = `<article>
+                                                <h3>프로젝트를 불러올 수 없습니다.</h3>
+                                                <button type="button" id="retry-button">다시 시도</button>
+                                        </article>`;
+        const retryBtn = document.querySelector("#retry-button");
+        retryBtn.addEventListener('click', () => {
+            loadProjects();
+        });
+    }
+};
+
+document.querySelectorAll('.filter-buttons button').forEach((button) => {
+    button.addEventListener('click', () => {
+        const language = button.dataset.language;
+        if (language === 'all') {
+            renderProjects(allRepos);
+        } else {
+            renderProjects(allRepos.filter(repo => repo.language === language));
+        }   
+    });
+});
+
+loadProjects();
